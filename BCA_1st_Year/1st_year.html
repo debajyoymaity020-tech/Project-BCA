@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="1st.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <title>Document</title>
+</head>
+<body>
+
+
+    <div class="nav-upp">
+
+
+
+<nav class="nav-main">
+
+   
+       <div class="together" data-aos="fade-right" data-aos-duration="1000">
+         <div class="img">M</div>
+        <div class="text">
+            <div class="t1"><div>Maity Education</div></div>
+            <div class="t2"><a class="founder" href="#">Powered By - Maity Webcom</a></div>
+        </div>
+       </div>
+      <div class="together" data-aos="fade-left" data-aos-duration="1000">
+        <button onclick="cl()" class="userbtn"> <div id="user"></div>
+         <i class="fa-solid fa-user-graduate"></i></button>
+       
+
+      </div>
+    
+    
+</nav>
+
+
+
+
+</div>
+
+    <header>
+
+        
+          
+        <h1 data-aos="fade-up"
+     data-aos-anchor-placement="center-center" data-aos-duration="1000">Welcome to BCA 1st Year Notes</h1>
+    </header>
+    <section>
+        <div class="divi">
+            <div class="sem" data-aos="zoom-out-right" data-aos-duration="5000">1st Semester</div>
+            <!-- <div class="sem">2nd Semester</div> -->
+        </div>
+        <h2 data-aos="fade-up"
+     data-aos-anchor-placement="center-center">There are total 6 subjects in 1st sem. core 2 and none-core 4</h2>
+       <div class="flex">
+        <div class="row" data-aos="fade-left" data-aos-duration="1000">
+            <button class="btn">Non-Practical</button>
+            <a href="ITSM/itsm.html">IT Service Management</a>
+            <a href="index.html">Enviornmental Science</a>
+            <a href="#aa">Genarel English</a>
+            <a href="#aa">Indian Knowlwdge System</a> 
+        </div>
+        <div class="border"></div>
+        <div class="row pa" data-aos="fade-right" data-aos-duration="1000">
+            <button class="btn mar">Practical</button>
+             <a href="#aa">PROBLEM SOLVING TECHNIQUE</a>
+            <a href="#aa">COMPUTER ARCHITECTURE</a>
+        </div>
+       </div>
+       
+        
+     
+        
+    </section>
+
+
+
+
+
+    <section class="sec">
+        <div class="divi">
+            <div class="sem" data-aos="zoom-out-right" data-aos-duration="5000">2nd Semester</div>
+            <!-- <div class="sem">2nd Semester</div> -->
+        </div>
+        <h2 data-aos="zoom-out-left" data-aos-duration="5000">There are total 0 subjects in 2st sem. core NA and none-core NA</h2>
+       <div class="flex">
+        <div class="row" data-aos="fade-left" data-aos-duration="1000">
+            <button class="btn">Non-Practical</button>
+            <a href="#not">Not Declired Now</a>
+            <a href="#not">Not Declired Now</a>
+            <a href="#not">Not Declired Now</a>
+            <a href="#not">Not Declired Now</a> 
+        </div>
+        <div class="border"></div>
+        <div class="row" data-aos="fade-right" data-aos-duration="1000">
+            <button class="btn">Practical</button>
+             <a href="#not">Not Declired Now</a>
+            <a href="#not">Not Declired Now</a>
+            <a href="#not">Not Declired Now</a>
+            <a href="#not">Not Declired Now</a>
+        </div>
+       </div>
+       
+        
+     
+        
+    </section>
+
+
+    <footer >
+    Maity Webcom Pvt. Ltd. <span class="all"><i class="fa-solid fa-at"></i>2026 All right recive</span>
+</footer>
+<script>
+    const user=document.getElementById('user');
+     const nt = localStorage.getItem("nt");
+     user.innerHTML= "Hi, "+nt ||user;
+     function cl(){
+        alert("This is BCA 1st year sylabus portal\n"+"Student name is "+nt);
+     }
+</script>
+
+
+                    <!-- AOS Script -->
+    <script>
+  AOS.init();
+   </script>
+
+</body>
+</html>
+
+

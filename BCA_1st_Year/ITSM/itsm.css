@@ -1,0 +1,124 @@
+body{
+    overflow-x: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.together{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 30%;
+}
+#user{
+    /* font-size: 24px; */
+    color: rgb(141, 188, 254);
+    color: black;
+    font-family: cursive;
+}
+.userbtn{
+    padding: 10px 14px;
+    border-radius: 16px;
+    border:none;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    cursor: pointer;
+    background-color: transparent;
+    font-size: 40px;
+}
+.fa-user-graduate{
+    /* font-size: 25px; */
+    padding: 10px 5px;
+    border: 1px solid black;
+    border-radius: 50%;
+    animation: icon  6s ease-out infinite;
+}
+@keyframes icon{
+    0%{color: black; border:1ps solid  black;}
+    50%{color:rgb(141, 188, 254) ; border:1px solid rgb(141, 188, 254); box-shadow: 0 0 10px  rgb(141, 188, 254),0 0 20px  rgb(141, 188, 254);}
+    100%{color: black;border:1px solid  black;}
+
+}
+.userbtn:hover .fa-user-graduate{
+    transform: rotate(360deg) scale(1.2);
+    transition: all ease-in-out 0.5s;
+}
+.userbtn:hover #user{
+    transition: all ease-in-out 0.5s;
+    transform: scale(1.2);
+}
+.h2{
+    text-align: center;
+    font-family: cursive;
+    font-size: 48px;
+    font-weight: bold;
+}
+/* pdf model */
+.flex{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-top: 1%;
+    margin-bottom: 3%;
+}
+.card{
+    /* height: 300px; */
+    padding: 20px 10px;
+    width: 25%;
+    border: 1px solid rgb(141, 188, 254);
+    border-radius: 17px;
+    cursor: pointer;
+
+}
+.card:hover{
+    box-shadow: 0 0 10px rgb(141, 188, 254),0 0 20px  rgb(141, 188, 254);
+    transition: all ease-in-out 0.3s;
+
+}
+.img{
+    height: 450px;
+    width: 100%;
+    margin-bottom: 1%;
+    margin-top: 1%;
+}
+img{
+    height: 100%;
+    width: 100%;
+    border-radius: 17px;
+}
+.name{
+    text-align: center;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 27px;
+}
+ a{
+    display: inline;
+    font-size: 23px;
+   /* padding-top: 10px; */
+   color: black;
+    color: blue;
+    text-align: center;
+   text-decoration: none;
+   
+}
+a:hover{
+    text-decoration: underline;
+
+}
+a:focus{
+    text-decoration: underline;
+    color: blue;
+}
+footer {
+    background-color: rgb(141, 188, 254);
+    text-align: center;
+    font-size: 30px;
+    padding: 10px 0px;
+    margin-top: 4%;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.all {
+    font-size: 21px;
+    margin-left: 2%;
+}

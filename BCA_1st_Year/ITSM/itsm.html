@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="itsm.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <title>Document</title>
+</head>
+<body>
+     <div class="together" data-aos="fade-right" data-aos-duration="1000">
+        <button onclick="cl()" class="userbtn"> 
+            <div id="user"></div>
+         <i class="fa-solid fa-user-graduate"></i></button>
+      </div>
+       <div class="h2" data-aos="fade-up"
+     data-aos-duration="3000">Maity Webcom</div>
+       <div class="h2" data-aos="fade-down"
+     data-aos-easing="linear"
+     data-aos-duration="1500">IT Service Management</div>
+
+<!-- pdf model -->
+
+      <div class="flex">
+            <div class="card" data-aos="fade-up-right" data-aos-duration="2000">
+                <div class="name">Unit 1</div>
+               <div class="img">  <img src="pdf/unit1-preview.png" alt="Unit 1"></div>
+                <a href="pdf/Maity-Web-Com-ITSM-Unit-1.pdf" download="Maity-Education-ITSM-Unit-1.pdf">Download Now</a>
+            </div>
+
+             <div class="card" data-aos="fade-up" data-aos-duration="1500">
+                <div class="name" >Unit 2</div>
+               <div class="img">  <img src="pdf/unit1-preview.png" alt="Unit 2"></div>
+                <a href="#download">Download Now</a>
+            </div>
+             <div class="card" data-aos="fade-up-left" data-aos-duration="2000">
+                <div class="name">Unit 3</div>
+               <div class="img">  <img src="pdf/unit3-preview.png"  alt="Unit 3"></div>
+                <a href="pdf/Maity-Web-Com-ITSM-Unit-3.pdf"  download="Maity-Education-ITSM-Unit-3.pdf">Download Now</a>
+            </div>
+      </div>
+
+       <div class="flex">
+            <div class="card" data-aos="fade-up-right" data-aos-duration="2000">
+                <div class="name">Unit 4</div>
+               <div class="img">  <img src="pdf/unit1-preview.png" alt="Unit 1"></div>
+                <a href="#download">Download Now</a>
+            </div>
+
+          
+             <div class="card" data-aos="fade-up-left" data-aos-duration="2000">
+                <div class="name">Unit 5</div>
+               <div class="img">  <img src="pdf/unit1-preview.png" alt="Unit 3"></div>
+                <a href="#download">Download Now</a>
+            </div>
+      </div>
+
+
+<footer >
+    Maity Webcom Pvt. Ltd. <span class="all"><i class="fa-solid fa-at"></i>2026 All right recive</span>
+</footer>
+
+
+      <script>
+          const user=document.getElementById('user');
+     const nt = localStorage.getItem("nt");
+     user.innerHTML= "Hi, "+nt ||user;
+     function cl(){
+        alert("This is ITSM Notes Portal.\n Student name is "+nt)
+     }
+      </script>
+
+
+      <script>
+  AOS.init();
+</script>
+</body>
+</html>
