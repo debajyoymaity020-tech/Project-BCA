@@ -10,41 +10,53 @@
     
     <title>Maity_Education-login_site/MWC.in</title>
     <style>
-        /* ===== Book page flip: sirf ye naya hai, baaki sab index.css se ===== */
+        /* ===== 3D CUBE: login / sign up / forgot teeno ek cube ke face hain ===== */
         .book {
+            --z: 255px;                 /* cube ka aadha width, JS set karta hai */
             position: relative;
             width: 100%;
             max-width: 510px;
             margin-top: 20px;
-            margin-bottom: 10px;
-            perspective: 1800px;
+            margin-bottom: 40px;
+            perspective: 1600px;
+            perspective-origin: 50% 40%;
+            transition: height 0.5s ease;
         }
-        .book form {
-            margin: 0;
-            max-width: none;
-            width: 100%;
-            transform-origin: left center;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            transition: transform 0.9s ease, opacity 0.3s ease 0.4s;
+        .cube {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            transform: translateZ(calc(var(--z) * -1));
         }
-        /* jo page saamne hai wahi jagah gherta hai */
-        .book form.front {
-            position: relative;
-            transform: rotateY(0deg);
-            opacity: 1;
-            z-index: 2;
-        }
-        /* baaki pages peeche palat gaye, bilkul nahi dikhenge */
-        .book form.back {
+
+        /* har page cube ka ek face hai */
+        .book form.face {
             position: absolute;
             top: 0;
             left: 0;
-            transform: rotateY(-180deg);
-            opacity: 0;
-            pointer-events: none;
-            z-index: 1;
+            width: 100%;
+            margin: 0;
+            max-width: none;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
         }
+        .book form.face[data-face="login"]  { transform: rotateY(0deg)   translateZ(var(--z)); }
+        .book form.face[data-face="signup"] { transform: rotateY(90deg)  translateZ(var(--z)); }
+        .book form.face[data-face="forgot"] { transform: rotateY(-90deg) translateZ(var(--z)); }
+        .book form.face.off { visibility: hidden; }
+
+        /* neeche ki parchhai, cube peeche jaate waqt chhoti hoti hai */
+        .floor {
+            position: absolute;
+            left: 10%;
+            right: 10%;
+            bottom: -34px;
+            height: 22px;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+        }
+
         .step { display: none; }
         .step.active { display: block; }
         .msg { min-height: 20px; margin-top: 8px; font-family: Arial, Helvetica, sans-serif; font-size: 15px; color: #dc2626; text-align: center; }
@@ -54,6 +66,90 @@
         .linkrow a:hover, .switch a:hover { text-decoration: underline; }
         .switch { text-align: center; margin-top: 14px; font-family: Arial, Helvetica, sans-serif; font-size: 16px; color: #334155; }
         button.btn { width: 100%; font-family: inherit; margin-top: 8px; }
+    </style>
+
+    <style>
+        /* ===== COLOUR THEME: home page wala same palette (white + blue) ===== */
+        :root{
+            --ink: #1f2937;
+            --muted: #5b6675;
+            --line: #dbe3ec;
+            --soft: #f4f7fb;
+            --accent: #2b6cb0;
+            --accent-dark: #1f4f86;
+            --accent-light: #8dbcfe;
+        }
+
+        /* video halka sa dikhe, upar se soft white-blue tint */
+        body .video-overlay{
+            background: linear-gradient(180deg, rgba(244,247,251,.88), rgba(222,235,250,.92)) !important;
+        }
+
+        /* top bar */
+        body nav{
+            /* background: #fff !important; */
+            border-bottom: 1px solid var(--line) !important;
+            box-shadow: none !important;
+            color: var(--ink) !important;
+        }
+        body nav .box .img{
+            background: var(--accent) !important;
+            color: #fff !important;
+            box-shadow: none !important;
+        }
+        body nav .t1{ color: var(--ink) !important; }
+        body nav .founder, body nav .t2 a{ color: var(--muted) !important; }
+        body nav .box-felt{ background: transparent !important; box-shadow: none !important; border: none !important; }
+        body nav .details{ color: var(--ink) !important; }
+        body nav .details:hover{ color: var(--accent) !important; }
+        body nav .dot{ background: var(--line) !important; }
+
+        /* login / sign up / forgot card */
+        body .book form.face{
+            background: #fff !important;
+            color: var(--ink) !important;
+            border: 1px solid var(--line) !important;
+            border-radius: 12px !important;
+            box-shadow: 0 10px 28px rgba(31,41,55,.14) !important;
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+        }
+        body .book .round{
+            background: var(--soft) !important;
+            border: 2px solid var(--accent-light) !important;
+            box-shadow: none !important;
+        }
+        body .book .logo, body .book .logo i{ color: var(--accent) !important; }
+        body .book .ta{ color: var(--ink) !important; text-shadow: none !important; }
+        body .book label{ color: var(--ink) !important; }
+
+        body .book .input{
+            background: #fff !important;
+            color: var(--ink) !important;
+            border: 1px solid var(--line) !important;
+            box-shadow: none !important;
+        }
+        body .book .input::placeholder{ color: #8b95a3 !important; }
+        body .book .input:focus{
+            border-color: var(--accent) !important;
+            box-shadow: 0 0 0 3px rgba(43,108,176,.15) !important;
+            outline: none !important;
+        }
+
+        body .book button.btn{
+            background: var(--accent) !important;
+            color: #fff !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+        body .book button.btn:hover{ background: var(--accent-dark) !important; }
+
+        body .book .linkrow a, body .book .switch a{ color: var(--accent) !important; }
+        body .book .switch{ color: var(--muted) !important; }
+
+        /* curved shadow aur loader bhi same colour me */
+        .floor{ background: radial-gradient(ellipse at center, rgba(31,41,55,.35) 0%, rgba(31,41,55,0) 70%) !important; }
+        body .spinner{ border-color: var(--line) !important; border-top-color: var(--accent) !important; }
     </style>
 </head>
 
@@ -84,10 +180,11 @@
 
     <main>
         <section>
-            <div class="book" data-aos="fade-up">
+            <div class="book" id="book" data-aos="fade-up">
+              <div class="cube" id="cube">
 
                 <!-- ========== PAGE 1: LOGIN ========== -->
-                <form class="front" id="p-login" onsubmit="return false">
+                <form class="face" data-face="login" id="p-login" onsubmit="return false">
                     <div class="contain">
                         <div class="round"><div class="logo"><i class="fa-solid fa-user-graduate"></i></div></div>
                     </div>
@@ -110,7 +207,7 @@
                 </form>
 
                 <!-- ========== PAGE 2: SIGN UP ========== -->
-                <form class="back" id="p-signup" onsubmit="return false">
+                <form class="face off" data-face="signup" id="p-signup" onsubmit="return false">
                     <div class="contain">
                         <div class="round"><div class="logo"><i class="fa-solid fa-user-plus"></i></div></div>
                     </div>
@@ -156,7 +253,7 @@
                 </form>
 
                 <!-- ========== PAGE 3: FORGOT PASSWORD ========== -->
-                <form class="back" id="p-forgot" onsubmit="return false">
+                <form class="face off" data-face="forgot" id="p-forgot" onsubmit="return false">
                     <div class="contain">
                         <div class="round"><div class="logo"><i class="fa-solid fa-key"></i></div></div>
                     </div>
@@ -186,6 +283,8 @@
                     <div class="switch"><a data-go="p-login">Back to login</a></div>
                 </form>
 
+              </div>
+              <div class="floor" id="floor"></div>
             </div>
         </section>
         <div class="spinner"></div>
@@ -199,19 +298,85 @@
         const spiner = document.querySelector('.spinner');
         const edu = document.getElementById('edu');
 
-        /* ---------- Page flip ---------- */
+        /* ---------- 3D cube page switch ----------
+           Login, Sign up, Forgot = cube ke 3 face.
+           Click karne par cube peeche jaata hai, tilt hota hai, 90 degree ghumta hai
+           aur naya page saamne aa jaata hai.                                      */
+        const book = document.getElementById('book');
+        const cube = document.getElementById('cube');
+        const floor = document.getElementById('floor');
+
+        // cube ko kitna ghumana hai taaki ye page saamne aaye
+        const ANGLE = { 'p-login': 0, 'p-signup': -90, 'p-forgot': 90 };
+
         let current = 'p-login';
+        let busy = false;
+        let z = 255;
+
+        function cubeTf(angle, extraBack, tilt) {
+            return 'translateZ(' + (-z - (extraBack || 0)) + 'px) rotateX(' + (tilt || 0) + 'deg) rotateY(' + angle + 'deg)';
+        }
+
+        function fit() {
+            z = book.clientWidth / 2;
+            book.style.setProperty('--z', z + 'px');
+            if (!busy) cube.style.transform = cubeTf(ANGLE[current]);
+            book.style.height = document.getElementById(current).offsetHeight + 'px';
+        }
+
         function goTo(id) {
-            if (id === current) return;
+            if (id === current || busy) return;
             const from = document.getElementById(current);
             const to = document.getElementById(id);
-            from.classList.remove('front'); from.classList.add('back');
-            to.classList.remove('back'); to.classList.add('front');
+            const a0 = ANGLE[current];
+            const a1 = ANGLE[id];
             current = id;
+
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            to.classList.remove('off');
+            book.style.height = to.offsetHeight + 'px';
+
+            if (reduce || !cube.animate) {
+                cube.style.transform = cubeTf(a1);
+                from.classList.add('off');
+                return;
+            }
+
+            busy = true;
+            const mid = (a0 + a1) / 2;
+            const dur = 1200;
+
+            const move = cube.animate([
+                { transform: cubeTf(a0, 0, 0),    offset: 0 },
+                { transform: cubeTf(mid, 330, 9), offset: 0.5 },
+                { transform: cubeTf(a1, 0, 0),    offset: 1 }
+            ], { duration: dur, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
+
+            floor.animate([
+                { transform: 'scaleX(1)',    opacity: 1 },
+                { transform: 'scaleX(0.55)', opacity: 0.45, offset: 0.5 },
+                { transform: 'scaleX(1)',    opacity: 1 }
+            ], { duration: dur, easing: 'ease-in-out' });
+
+            move.onfinish = function () {
+                cube.style.transform = cubeTf(a1);
+                move.cancel();
+                from.classList.add('off');
+                busy = false;
+                fit();
+            };
         }
         document.querySelectorAll('[data-go]').forEach(function (a) {
             a.addEventListener('click', function () { goTo(a.dataset.go); });
         });
+
+        /* page ki height/width badle (OTP step wagairah) to cube apne aap set ho jaye */
+        fit();
+        window.addEventListener('resize', fit);
+        if (window.ResizeObserver) {
+            const ro = new ResizeObserver(fit);
+            document.querySelectorAll('.face').forEach(function (f) { ro.observe(f); });
+        }
 
         /* ---------- Helpers (auth.js bhi inhe use karega) ---------- */
         function showStep(prefix, n) {

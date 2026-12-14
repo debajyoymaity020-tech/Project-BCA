@@ -258,6 +258,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
     border-radius: 10px;
     overflow: hidden;
 }
+.container .card:hover{
+    box-shadow: 0 0 10px var(--accent),0 0 20px var(--accent);
+    transform: translateY(-12px);
+    transition: all ease-in-out 0.3s;
+}
 .book{
     background: var(--soft);
     color: var(--accent);
