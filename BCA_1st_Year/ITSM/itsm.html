@@ -3,78 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="..." crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="itsm.css">
+    <title>Maity Education | IT Service Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <title>Document</title>
+    <link rel="stylesheet" href="itsm.css">
 </head>
 <body>
-     <div class="together" data-aos="fade-right" data-aos-duration="1000">
-        <button onclick="cl()" class="userbtn"> 
-            <div id="user"></div>
-         <i class="fa-solid fa-user-graduate"></i></button>
-      </div>
-       <div class="h2" data-aos="fade-up"
-     data-aos-duration="3000">Maity Webcom</div>
-       <div class="h2" data-aos="fade-down"
-     data-aos-easing="linear"
-     data-aos-duration="1500">IT Service Management</div>
 
-<!-- pdf model -->
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-xl">
+            <a class="brand" href="../../index.html">
+                <span class="brand-mark">M</span>
+                <span class="brand-text"><strong>Maity Education</strong><small>Powered by Maity Webcom</small></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainMenu">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link " href="../../index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Notes</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="../../BCA_1st_Year/1st_year.html">BCA 1st Year</a></li>
+                            <li><a class="dropdown-item" href="#">BCA 2nd Year</a></li>
+                            <li><a class="dropdown-item" href="#">BCA 3rd Year</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Coding info</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="../../certificates/cerhome.html"><i class="fa-solid fa-award"></i> Certificates</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Profile</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#">My Profile</a></li>
+                            <li><a class="dropdown-item" href="#">Developer's Projects</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Log out</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a style="display:none;" class="nav-link" href="#" id="mode">Dark <span class="switch" id="sw"></span></a></li>
+                </ul>
+                <form class="d-flex ms-lg-3" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-search" type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+</header>
 
-      <div class="flex">
-            <div class="card" data-aos="fade-up-right" data-aos-duration="2000">
+<main>
+<div class="page">
+
+    <div class="together">
+        <button onclick="cl()" class="userbtn" type="button">
+            <span id="user"></span>
+            <i class="fa-solid fa-user-graduate"></i>
+        </button>
+    </div>
+
+    <div class="h2 name-top">Maity Webcom</div>
+    <h1 class="h2">IT Service Management</h1>
+
+    <!-- pdf model -->
+    <div class="flex">
+            <div class="card" data-aos="fade-up">
                 <div class="name">Unit 1</div>
-               <div class="img">  <img src="pdf/unit1-preview.png" alt="Unit 1"></div>
-                <a href="pdf/Maity-Web-Com-ITSM-Unit-1.pdf" download="Maity-Education-ITSM-Unit-1.pdf">Download Now</a>
+                <div class="img"><img src="pdf/unit1-preview.png" alt="Unit 1"></div>
+                <a href="pdf/Maity-Web-Com-ITSM-Unit-1.pdf" download="Maity-Education-ITSM-Unit-1.pdf"><i class="fa-solid fa-download"></i> Download Now</a>
             </div>
-
-             <div class="card" data-aos="fade-up" data-aos-duration="1500">
-                <div class="name" >Unit 2</div>
-               <div class="img">  <img src="pdf/unit1-preview.png" alt="Unit 2"></div>
-                <a href="#download">Download Now</a>
+            <div class="card" data-aos="fade-up">
+                <div class="name">Unit 2</div>
+                <div class="img"><img src="pdf/unit1-preview.png" alt="Unit 2"></div>
+                <a href="#download"><i class="fa-solid fa-download"></i> Download Now</a>
             </div>
-             <div class="card" data-aos="fade-up-left" data-aos-duration="2000">
+            <div class="card" data-aos="fade-up">
                 <div class="name">Unit 3</div>
-               <div class="img">  <img src="pdf/unit3-preview.png"  alt="Unit 3"></div>
-                <a href="pdf/Maity-Web-Com-ITSM-Unit-3.pdf"  download="Maity-Education-ITSM-Unit-3.pdf">Download Now</a>
+                <div class="img"><img src="pdf/unit3-preview.png" alt="Unit 3"></div>
+                <a href="pdf/Maity-Web-Com-ITSM-Unit-3.pdf" download="Maity-Education-ITSM-Unit-3.pdf"><i class="fa-solid fa-download"></i> Download Now</a>
             </div>
-      </div>
-
-       <div class="flex">
-            <div class="card" data-aos="fade-up-right" data-aos-duration="2000">
+            <div class="card" data-aos="fade-up">
                 <div class="name">Unit 4</div>
-               <div class="img">  <img src="pdf/unit1-preview.png" alt="Unit 1"></div>
-                <a href="#download">Download Now</a>
+                <div class="img"><img src="pdf/unit1-preview.png" alt="Unit 1"></div>
+                <a href="#download"><i class="fa-solid fa-download"></i> Download Now</a>
             </div>
-
-          
-             <div class="card" data-aos="fade-up-left" data-aos-duration="2000">
+            <div class="card" data-aos="fade-up">
                 <div class="name">Unit 5</div>
-               <div class="img">  <img src="pdf/unit1-preview.png" alt="Unit 3"></div>
-                <a href="#download">Download Now</a>
+                <div class="img"><img src="pdf/unit1-preview.png" alt="Unit 3"></div>
+                <a href="#download"><i class="fa-solid fa-download"></i> Download Now</a>
             </div>
-      </div>
+    </div>
 
+</div>
+</main>
 
-<footer >
-    Maity Webcom Pvt. Ltd. <span class="all"><i class="fa-solid fa-at"></i>2026 All right recive</span>
+<footer class="site-footer">
+    <strong>Maity Webcom Pvt. Ltd.</strong> &copy; 2026 All rights reserved
 </footer>
 
-
-      <script>
-          const user=document.getElementById('user');
-     const nt = localStorage.getItem("nt");
-     user.innerHTML= "Hi, "+nt ||user;
-     function cl(){
-        alert("This is ITSM Notes Portal.\n Student name is "+nt)
-     }
-      </script>
-
-
-      <script>
-  AOS.init();
+<script>
+    const user = document.getElementById('user');
+    const nt = localStorage.getItem("nt");
+    user.innerHTML = nt ? "Hi, " + nt : "";
+    function cl(){
+        alert("This is ITSM Notes Portal.\n Student name is " + nt);
+    }
+</script>
+<script>
+    AOS.init();
 </script>
 </body>
 </html>

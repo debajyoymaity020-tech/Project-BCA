@@ -1,50 +1,200 @@
-.together{
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    width: 30%;
+/* ===== common.css : header + footer + base (home aur certificate dono page me use hoga) ===== */
+:root{
+    --ink: #1f2937;
+    --muted: #5b6675;
+    --line: #dbe3ec;
+    --soft: #f4f7fb;
+    --accent: #2b6cb0;
+    --accent-dark: #1f4f86;
+    --accent-light: #8dbcfe;   /* tumhara purana light blue */
 }
-#user{
-    /* font-size: 24px; */
-    color: rgb(141, 188, 254);
-    color: black;
-    font-family: cursive;
-}
-.userbtn{
-    padding: 10px 14px;
-    border-radius: 16px;
-    border:none;
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    cursor: pointer;
-    background-color: transparent;
-    font-size: 40px;
-}
-.fa-user-graduate{
-    /* font-size: 25px; */
-    padding: 10px 5px;
-    border: 1px solid black;
-    border-radius: 50%;
-    animation: icon  6s ease-out infinite;
-}
-@keyframes icon{
-    0%{color: black; border:1ps solid  black;}
-    50%{color:rgb(141, 188, 254) ; border:1px solid rgb(141, 188, 254); box-shadow: 0 0 10px  rgb(141, 188, 254),0 0 20px  rgb(141, 188, 254);}
-    100%{color: black;border:1px solid  black;}
 
+*{ box-sizing: border-box; }
+
+body{
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    overflow-x: hidden;
+    line-height: 1.55;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
-.userbtn:hover .fa-user-graduate{
-    transform: rotate(360deg) scale(1.2);
-    transition: all ease-in-out 0.5s;
+main{ flex: 1; }
+
+/* ---------- Header ---------- */
+.site-header{
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
-.userbtn:hover #user{
-    transition: all ease-in-out 0.5s;
-    transform: scale(1.2);
+.site-header .navbar{ padding: 10px 0; }
+
+.brand{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ink);
 }
+.brand-mark{
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.brand-text{ display: flex; flex-direction: column; line-height: 1.2; }
+.brand-text strong{ font-size: 19px; }
+.brand-text small{ font-size: 12.5px; color: var(--muted); }
+
+.site-header .nav-link{
+    color: var(--ink);
+    font-weight: 500;
+    padding: 8px 14px;
+}
+.site-header .nav-link:hover,
+.site-header .nav-link.active{ color: var(--accent); }
+
+.site-header .dropdown-menu{
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.08);
+}
+.site-header .dropdown-item{ padding: 8px 16px; }
+.site-header .dropdown-item:active{ background: var(--accent); }
+
+.site-header form .form-control{ border-color: var(--line); border-radius: 8px; }
+.site-header form .form-control:focus{ border-color: var(--accent); box-shadow: 0 0 0 3px rgba(43,108,176,.15); }
+.site-header .btn-search{
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 8px;
+    background: transparent;
+}
+.site-header .btn-search:hover{ background: var(--accent); color: #fff; }
+
+/* ---------- Footer ---------- */
+.site-footer{
+    background: var(--soft);
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    text-align: center;
+    padding: 18px 12px;
+    font-size: 14.5px;
+}
+.site-footer strong{ color: var(--ink); }
+
+/* keyboard focus */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+
+/* ===== cerhome.css : sirf certificate page ka style =====
+   Header/footer common.css se aata hai (home page ke saath same). */
+
+.page{ width: min(1100px, 92%); margin: 0 auto; padding: 24px 0 40px; }
+
+/* user greeting */
+.together{ display: flex; justify-content: flex-end; }
+.userbtn{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 14px 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 16px;
+}
+.userbtn:hover{ border-color: var(--accent); }
+#user{ color: var(--accent); font-weight: 600; }
+#user:empty{ display: none; }
+.fa-user-graduate{
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-light);
+    background: var(--soft);
+    color: var(--accent);
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* headings */
 .h2{
     text-align: center;
-    font-family: cursive;
-    font-size: 48px;
-    font-weight: bold;
+    font-size: 32px;
+    font-weight: 600;
+    margin: 6px 0;
+}
+.h2.name{ font-size: 18px; font-weight: 500; color: var(--muted); }
+.h2.fs{
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-bottom: 26px;
+}
+
+/* certificate boxes */
+.cert{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+.box{
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    transition: border-color .2s, box-shadow .2s;
+}
+.box:hover{
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(0,0,0,.08);
+}
+.img2{ display: block; width: 100%; }
+.box img{
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    cursor: pointer;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+}
+.plate{ margin: 12px 0 4px; font-size: 16px; font-weight: 600; }
+.pb{ margin: 2px 0 8px; font-size: 14.5px; color: var(--muted); }
+.ol{ font-size: 14.5px; display: flex; align-items: center; gap: 6px; }
+.ol a{ color: var(--accent); }
+.num{
+    margin-left: auto;
+    font-size: 13px;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 600px){
+    .h2{ font-size: 26px; }
+    .together{ justify-content: center; }
 }

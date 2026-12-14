@@ -4,11 +4,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="index.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-
+    
     <title>Maity_Education-login_site/MWC.in</title>
+    <style>
+        /* ===== Book page flip: sirf ye naya hai, baaki sab index.css se ===== */
+        .book {
+            position: relative;
+            width: 100%;
+            max-width: 510px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            perspective: 1800px;
+        }
+        .book form {
+            margin: 0;
+            max-width: none;
+            width: 100%;
+            transform-origin: left center;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transition: transform 0.9s ease, opacity 0.3s ease 0.4s;
+        }
+        /* jo page saamne hai wahi jagah gherta hai */
+        .book form.front {
+            position: relative;
+            transform: rotateY(0deg);
+            opacity: 1;
+            z-index: 2;
+        }
+        /* baaki pages peeche palat gaye, bilkul nahi dikhenge */
+        .book form.back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: rotateY(-180deg);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .step { display: none; }
+        .step.active { display: block; }
+        .msg { min-height: 20px; margin-top: 8px; font-family: Arial, Helvetica, sans-serif; font-size: 15px; color: #dc2626; text-align: center; }
+        .msg.ok { color: #16a34a; }
+        .linkrow { display: flex; justify-content: space-between; margin-top: 14px; font-family: Arial, Helvetica, sans-serif; font-size: 16px; }
+        .linkrow a, .switch a { color: rgb(37, 99, 235); cursor: pointer; text-decoration: none; font-weight: 500; }
+        .linkrow a:hover, .switch a:hover { text-decoration: underline; }
+        .switch { text-align: center; margin-top: 14px; font-family: Arial, Helvetica, sans-serif; font-size: 16px; color: #334155; }
+        button.btn { width: 100%; font-family: inherit; margin-top: 8px; }
+    </style>
 </head>
 
 <body>
@@ -20,21 +66,14 @@
 
     <nav>
         <!-- Maity Education -->
-        <div class="box" data-aos="fade-right"
-     data-aos-offset="300"
-     data-aos-easing="ease-in-sine">
-            <div class="img">
-                M
-            </div>
+        <div class="box" data-aos="fade-right" data-aos-offset="300" data-aos-easing="ease-in-sine">
+            <div class="img">M</div>
             <div class="text">
-                <div class="t1" id="mm"></div> 
+                <div class="t1" id="mm"></div>
                 <div class="t2"><a class="founder" href="https://www.linkedin.com/in/debajyoti-maity-19209b419?utm_source=share_via&utm_content=profile&utm_medium=member_ios">Powered by - Maity Webcom</a></div>
             </div>
         </div>
-        <div class="box-felt" id="sdu" data-aos="fade-left"
-     data-aos-anchor="#example-anchor"
-     data-aos-offset="500"
-     data-aos-duration="500">
+        <div class="box-felt" id="sdu" data-aos="fade-left" data-aos-anchor="#example-anchor" data-aos-offset="500" data-aos-duration="500">
             <a href="#" class="details" id="edu">Education</a>
             <div class="dot"></div>
             <a href="https://debajyoymaity020-tech.github.io/Maity-Music-New/" target="_blank" class="details">Music</a>
@@ -45,191 +84,178 @@
 
     <main>
         <section>
-            <form action=""  data-aos="fade-up">
-                <div class="contain">
-                    <div class="round">
-                        <div class="logo"><i class="fa-solid fa-user-graduate"></i></div>
+            <div class="book" data-aos="fade-up">
+
+                <!-- ========== PAGE 1: LOGIN ========== -->
+                <form class="front" id="p-login" onsubmit="return false">
+                    <div class="contain">
+                        <div class="round"><div class="logo"><i class="fa-solid fa-user-graduate"></i></div></div>
                     </div>
-                </div>
-                <div class="in"></div>
-                <div class="ta">Portal for IT/BCA Student's Road-Map</div>
+                    <div class="ta">Login to your account</div>
 
-                <div class="name">
-                    <label for="">Name</label>
-                    <br>
-                    <input class="input" type="name" name="" id="name" placeholder="Enter your full name ">
-                </div>
-
-                <div class="name">
-                    <label for="">phone number</label>
-                    <br>
-                    <div class="flex">
-                        <select name="" id="">
-                            <option value="NA" selected>Region</option>
-                            <option value="+91">+91 India</option>
-                            <option value="+94">+94 Sri Lanka</option>
-                            <option value="+92">+92 Pakistan</option>
-                            <option value="+93">+93 Afghanistan</option>
-                            <option value="+95">+95 Myanmar</option>
-                            <option value="+86">+86 China</option>
-                            <option value="+81">+81 Japan</option>
-                            <option value="+82">+82 South Korea</option>
-                            <option value="+65">+65 Singapore</option>
-                            <option value="+60">+60 Malaysia</option>
-                            <option value="+66">+66 Thailand</option>
-                            <option value="+62">+62 Indonesia</option>
-                            <option value="+63">+63 Philippines</option>
-                            <option value="+84">+84 Vietnam</option>
-                            <option value="+1">+1 USA</option>
-                            <option value="+1">+1 Canada</option>
-                            <option value="+44">+44 United Kingdom</option>
-                            <option value="+33">+33 France</option>
-                            <option value="+49">+49 Germany</option>
-                            <option value="+39">+39 Italy</option>
-                            <option value="+34">+34 Spain</option>
-                            <option value="+31">+31 Netherlands</option>
-                            <option value="+32">+32 Belgium</option>
-                            <option value="+41">+41 Switzerland</option>
-                            <option value="+43">+43 Austria</option>
-                            <option value="+46">+46 Sweden</option>
-                            <option value="+47">+47 Norway</option>
-                            <option value="+45">+45 Denmark</option>
-                            <option value="+358">+358 Finland</option>
-                            <option value="+354">+354 Iceland</option>
-                            <option value="+48">+48 Poland</option>
-                            <option value="+420">+420 Czech Republic</option>
-                            <option value="+30">+30 Greece</option>
-                            <option value="+7">+7 Russia</option>
-                            <option value="+380">+380 Ukraine</option>
-                            <option value="+90">+90 Turkey</option>
-                            <option value="+40">+40 Romania</option>
-                            <option value="+36">+36 Hungary</option>
-                            <option value="+98">+98 Iran</option>
-                            <option value="+20">+20 Egypt</option>
-                            <option value="+27">+27 South Africa</option>
-                            <option value="+61">+61 Australia</option>
-                            <option value="+64">+64 New Zealand</option>
-                            <option value="+55">+55 Brazil</option>
-                            <option value="+54">+54 Argentina</option>
-                            <option value="+52">+52 Mexico</option>
-                            <option value="+56">+56 Chile</option>
-                            <option value="+57">+57 Colombia</option>
-                            <option value="+51">+51 Peru</option>
-                            <option value="+58">+58 Venezuela</option>
-                            <option value="+53">+53 Cuba</option>
-                        </select>
-                        <input type="tel" class="input" id="number" placeholder="Enter your phone number">
+                    <div class="name">
+                        <label>Email</label><br>
+                        <input class="input" type="email" id="login-email" placeholder="Enter your email">
                     </div>
-                </div>
-
-                <button id="otp">Send OTP</button>
-
-                <div class="name">
-                    <label for="">OTP</label>
-                    <br>
-                    <div class="flex">
-                        <input type="text" class="input input1" name="" id="otpnum" placeholder="Enter your OTP">
+                    <div class="name">
+                        <label>Password</label><br>
+                        <input class="input input1" type="password" id="login-pass" placeholder="Enter your password">
                     </div>
-                </div>
 
-                <a href="" target="_blank" id="login" class="btn">Verify OTP & Login</a>
-            </form>
+                    <button class="btn" id="login-btn">Login</button>
+                    <div class="msg" id="login-msg"></div>
+
+                    <div class="linkrow"><a data-go="p-forgot">Forgot password?</a></div>
+                    <div class="switch">Not registered? <a data-go="p-signup">Please sign up</a></div>
+                </form>
+
+                <!-- ========== PAGE 2: SIGN UP ========== -->
+                <form class="back" id="p-signup" onsubmit="return false">
+                    <div class="contain">
+                        <div class="round"><div class="logo"><i class="fa-solid fa-user-plus"></i></div></div>
+                    </div>
+                    <div class="ta">Create your account</div>
+
+                    <!-- step 1: naam + gmail -->
+                    <div class="step active" id="su-1">
+                        <div class="name">
+                            <label>Name</label><br>
+                            <input class="input" type="text" id="su-name" placeholder="Enter your full name">
+                        </div>
+                        <div class="name">
+                            <label>Gmail</label><br>
+                            <input class="input input1" type="email" id="su-email" placeholder="Enter your Gmail">
+                        </div>
+                        <button class="btn" id="su-send">Send OTP</button>
+                    </div>
+
+                    <!-- step 2: OTP -->
+                    <div class="step" id="su-2">
+                        <div class="name">
+                            <label>OTP (check your email)</label><br>
+                            <input class="input input1" type="text" id="su-otp" placeholder="Enter 6 digit OTP">
+                        </div>
+                        <button class="btn" id="su-verify">Verify OTP</button>
+                    </div>
+
+                    <!-- step 3: password set -->
+                    <div class="step" id="su-3">
+                        <div class="name">
+                            <label>Set password</label><br>
+                            <input class="input" type="password" id="su-pass" placeholder="Create a password">
+                        </div>
+                        <div class="name">
+                            <label>Confirm password</label><br>
+                            <input class="input input1" type="password" id="su-pass2" placeholder="Confirm password">
+                        </div>
+                        <button class="btn" id="su-save">Create account</button>
+                    </div>
+
+                    <div class="msg" id="su-msg"></div>
+                    <div class="switch">Already registered? <a data-go="p-login">Login</a></div>
+                </form>
+
+                <!-- ========== PAGE 3: FORGOT PASSWORD ========== -->
+                <form class="back" id="p-forgot" onsubmit="return false">
+                    <div class="contain">
+                        <div class="round"><div class="logo"><i class="fa-solid fa-key"></i></div></div>
+                    </div>
+                    <div class="ta">Reset your password</div>
+
+                    <div class="step active" id="fp-1">
+                        <div class="name">
+                            <label>Email</label><br>
+                            <input class="input input1" type="email" id="fp-email" placeholder="Enter your registered email">
+                        </div>
+                        <button class="btn" id="fp-send">Send OTP</button>
+                    </div>
+
+                    <div class="step" id="fp-2">
+                        <div class="name">
+                            <label>OTP</label><br>
+                            <input class="input" type="text" id="fp-otp" placeholder="Enter 6 digit OTP">
+                        </div>
+                        <div class="name">
+                            <label>New password</label><br>
+                            <input class="input input1" type="password" id="fp-pass" placeholder="Enter new password">
+                        </div>
+                        <button class="btn" id="fp-save">Reset password</button>
+                    </div>
+
+                    <div class="msg" id="fp-msg"></div>
+                    <div class="switch"><a data-go="p-login">Back to login</a></div>
+                </form>
+
+            </div>
         </section>
         <div class="spinner"></div>
     </main>
 
+    <!-- backend se baat karne wali file (Part 2 mein banayenge) -->
+    <script src="auth.js"></script>
+
     <script>
-        const login = document.getElementById('login');
-        const form = document.querySelector('form');
         const nav = document.querySelector('nav');
         const spiner = document.querySelector('.spinner');
-        const nameInput = document.getElementById('name');
-        const number = document.getElementById('number');
-        const otp = document.getElementById('otp');
-        const otpnum = document.getElementById('otpnum');
         const edu = document.getElementById('edu');
 
-        let otpgenarate;
-
-        otp.addEventListener('click', function(event) {
-            event.preventDefault();
-            const n = nameInput.value.trim();
-            const num = number.value.trim();
-
-            if (n === "" || num === "") {
-                alert("Please fill up");
-                return;
-            } else if (num.length == 10) {
-                otpgenarate = Math.floor(100000 + Math.random() * 900000);
-                confirm("Your otp is - " + otpgenarate);
-            } else {
-                alert("number must be 10 digits");
-            }
+        /* ---------- Page flip ---------- */
+        let current = 'p-login';
+        function goTo(id) {
+            if (id === current) return;
+            const from = document.getElementById(current);
+            const to = document.getElementById(id);
+            from.classList.remove('front'); from.classList.add('back');
+            to.classList.remove('back'); to.classList.add('front');
+            current = id;
+        }
+        document.querySelectorAll('[data-go]').forEach(function (a) {
+            a.addEventListener('click', function () { goTo(a.dataset.go); });
         });
 
-        login.addEventListener('click', function(event) {
-            event.preventDefault();
-            const n = nameInput.value.trim();
-            const num = number.value.trim();
-            if (n === "" || num === "") {
-                alert("Please fill up");
-                return;
-            }
-            const enterotp = otpnum.value.trim();
-            if (enterotp == otpgenarate) {
-                confirm("otp verify successfully");
-                const nt = n.split(" ")[0];
-                localStorage.setItem("nt", nt);
-
-                form.classList.add("blur");
-                nav.classList.add("blur");
-                spiner.classList.add("show");
-                setTimeout(function() {
-                    window.open("Bca sylabus.html", "_blank");
-                     window.location.reload(); 
-                }, 2500);
-                return;
-            } else if (enterotp === "") {
-                alert("please enter OTP");
-            } else {
-                alert("OTP missmatched. Try again..");
-            }
-        });
-
-        edu.addEventListener('click', function(event) {
-            event.preventDefault();
-            alert("This is the Education site Please log in...");
-        });
-
-        window.addEventListener('pageshow', function(event) {
-            if (event.persisted) {
+        /* ---------- Helpers (auth.js bhi inhe use karega) ---------- */
+        function showStep(prefix, n) {
+            document.querySelectorAll('[id^="' + prefix + '-"].step').forEach(function (s) { s.classList.remove('active'); });
+            document.getElementById(prefix + '-' + n).classList.add('active');
+        }
+        function say(id, text, ok) {
+            const el = document.getElementById(id);
+            el.textContent = text;
+            el.className = 'msg' + (ok ? ' ok' : '');
+        }
+        function loginSuccess(name) {
+            localStorage.setItem('nt', name.split(' ')[0]);
+            document.querySelector('.book').classList.add('blur');
+            nav.classList.add('blur');
+            spiner.classList.add('show');
+            setTimeout(function () {
+                window.open('Bca sylabus.html', '_blank');
                 window.location.reload();
-            }
+            }, 2500);
+        }
+
+        edu.addEventListener('click', function (event) {
+            event.preventDefault();
+            alert('This is the Education site Please log in...');
         });
 
-        const word = "aity Education";
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) window.location.reload();
+        });
+
+        /* ---------- Typing logo (aapka purana) ---------- */
+        const word = 'aity Education';
         let i = 0;
         let type = true;
-        const ani = setInterval(function() {
-            if (type == true) {
-                i++;
-            } else {
-                i--;
-            }
-            document.getElementById('mm').innerHTML ="M"+word.slice(0, i) + " |";
-            if (i == word.length) {
-                type = false;
-            }
-            if (i == 0) {
-                type = true;
-            }
+        setInterval(function () {
+            if (type == true) { i++; } else { i--; }
+            document.getElementById('mm').innerHTML = 'M' + word.slice(0, i) + ' |';
+            if (i == word.length) { type = false; }
+            if (i == 0) { type = true; }
         }, 300);
     </script>
 
-        <!-- Script for AOS Ainmation -->
-<script>
-  AOS.init();
-</script>
+    <script>AOS.init();</script>
 
 </body>
 </html>

@@ -3,132 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="..." crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="1st.css">
+    <title>Maity Education | BCA 1st Year Notes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <title>Document</title>
+    <link rel="stylesheet" href="1st.css">
 </head>
 <body>
 
-
-    <div class="nav-upp">
-
-
-
-<nav class="nav-main">
-
-   
-       <div class="together" data-aos="fade-right" data-aos-duration="1000">
-         <div class="img">M</div>
-        <div class="text">
-            <div class="t1"><div>Maity Education</div></div>
-            <div class="t2"><a class="founder" href="#">Powered By - Maity Webcom</a></div>
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-xl">
+            <a class="brand" href="../index.html">
+                <span class="brand-mark">M</span>
+                <span class="brand-text"><strong>Maity Education</strong><small>Powered by Maity Webcom</small></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainMenu">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link " href="../index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Notes</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="../BCA_1st_Year/1st_year.html">BCA 1st Year</a></li>
+                            <li><a class="dropdown-item" href="#">BCA 2nd Year</a></li>
+                            <li><a class="dropdown-item" href="#">BCA 3rd Year</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Coding info</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="../certificates/cerhome.html"><i class="fa-solid fa-award"></i> Certificates</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Profile</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#">My Profile</a></li>
+                            <li><a class="dropdown-item" href="#">Developer's Projects</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Log out</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a style="display:none;" class="nav-link" href="#" id="mode">Dark <span class="switch" id="sw"></span></a></li>
+                </ul>
+                <form class="d-flex ms-lg-3" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-search" type="submit">Search</button>
+                </form>
+            </div>
         </div>
-       </div>
-      <div class="together" data-aos="fade-left" data-aos-duration="1000">
-        <button onclick="cl()" class="userbtn"> <div id="user"></div>
-         <i class="fa-solid fa-user-graduate"></i></button>
-       
+    </nav>
+</header>
 
-      </div>
-    
-    
-</nav>
+<main>
+<div class="page">
 
+    <div class="together">
+        <button onclick="cl()" class="userbtn" type="button">
+            <span id="user"></span>
+            <i class="fa-solid fa-user-graduate"></i>
+        </button>
+    </div>
 
+    <h1 data-aos="fade-up">Welcome to BCA 1st Year Notes</h1>
 
+    <section class="semester ">
+        <h2 class="sem" data-aos="fade-up">1st Semester</h2>
+        <p class="info" data-aos="fade-up">There are total 6 subjects in 1st sem. core 2 and non-core 4</p>
+        <div class="flex">
+            <div class="row" data-aos="fade-right">
+                <div class="btn">Non-Practical</div>
+            <a href="ITSM/itsm.html">IT Service Management</a>
+            <a href="#aaaa">Environmental Science</a>
+            <a href="#aa">General English</a>
+            <a href="#aa">Indian Knowledge System</a>
+            </div>
+            <div class="row pa" data-aos="fade-left">
+                <div class="btn">Practical</div>
+            <a href="#aa">Problem Solving Technique</a>
+            <a href="#aa">Computer Architecture</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="semester second">
+        <h2 class="sem" data-aos="fade-up">2nd Semester</h2>
+        <p class="info" data-aos="fade-up">There are total 0 subjects in 2nd sem. core NA and non-core NA</p>
+        <div class="flex">
+            <div class="row" data-aos="fade-right">
+                <div class="btn">Non-Practical</div>
+            <a href="#not">Not Declared Now</a>
+            <a href="#not">Not Declared Now</a>
+            <a href="#not">Not Declared Now</a>
+            <a href="#not">Not Declared Now</a>
+            </div>
+            <div class="row pa" data-aos="fade-left">
+                <div class="btn">Practical</div>
+            <a href="#not">Not Declared Now</a>
+            <a href="#not">Not Declared Now</a>
+            <a href="#not">Not Declared Now</a>
+            <a href="#not">Not Declared Now</a>
+            </div>
+        </div>
+    </section>
 
 </div>
+</main>
 
-    <header>
-
-        
-          
-        <h1 data-aos="fade-up"
-     data-aos-anchor-placement="center-center" data-aos-duration="1000">Welcome to BCA 1st Year Notes</h1>
-    </header>
-    <section>
-        <div class="divi">
-            <div class="sem" data-aos="zoom-out-right" data-aos-duration="5000">1st Semester</div>
-            <!-- <div class="sem">2nd Semester</div> -->
-        </div>
-        <h2 data-aos="fade-up"
-     data-aos-anchor-placement="center-center">There are total 6 subjects in 1st sem. core 2 and none-core 4</h2>
-       <div class="flex">
-        <div class="row" data-aos="fade-left" data-aos-duration="1000">
-            <button class="btn">Non-Practical</button>
-            <a href="ITSM/itsm.html">IT Service Management</a>
-            <a href="index.html">Enviornmental Science</a>
-            <a href="#aa">Genarel English</a>
-            <a href="#aa">Indian Knowlwdge System</a> 
-        </div>
-        <div class="border"></div>
-        <div class="row pa" data-aos="fade-right" data-aos-duration="1000">
-            <button class="btn mar">Practical</button>
-             <a href="#aa">PROBLEM SOLVING TECHNIQUE</a>
-            <a href="#aa">COMPUTER ARCHITECTURE</a>
-        </div>
-       </div>
-       
-        
-     
-        
-    </section>
-
-
-
-
-
-    <section class="sec">
-        <div class="divi">
-            <div class="sem" data-aos="zoom-out-right" data-aos-duration="5000">2nd Semester</div>
-            <!-- <div class="sem">2nd Semester</div> -->
-        </div>
-        <h2 data-aos="zoom-out-left" data-aos-duration="5000">There are total 0 subjects in 2st sem. core NA and none-core NA</h2>
-       <div class="flex">
-        <div class="row" data-aos="fade-left" data-aos-duration="1000">
-            <button class="btn">Non-Practical</button>
-            <a href="#not">Not Declired Now</a>
-            <a href="#not">Not Declired Now</a>
-            <a href="#not">Not Declired Now</a>
-            <a href="#not">Not Declired Now</a> 
-        </div>
-        <div class="border"></div>
-        <div class="row" data-aos="fade-right" data-aos-duration="1000">
-            <button class="btn">Practical</button>
-             <a href="#not">Not Declired Now</a>
-            <a href="#not">Not Declired Now</a>
-            <a href="#not">Not Declired Now</a>
-            <a href="#not">Not Declired Now</a>
-        </div>
-       </div>
-       
-        
-     
-        
-    </section>
-
-
-    <footer >
-    Maity Webcom Pvt. Ltd. <span class="all"><i class="fa-solid fa-at"></i>2026 All right recive</span>
+<footer class="site-footer">
+    <strong>Maity Webcom Pvt. Ltd.</strong> &copy; 2026 All rights reserved
 </footer>
+
 <script>
-    const user=document.getElementById('user');
-     const nt = localStorage.getItem("nt");
-     user.innerHTML= "Hi, "+nt ||user;
-     function cl(){
-        alert("This is BCA 1st year sylabus portal\n"+"Student name is "+nt);
-     }
+    const user = document.getElementById('user');
+    const nt = localStorage.getItem("nt");
+    user.innerHTML = nt ? "Hi, " + nt : "";
+    function cl(){
+        alert("This is BCA 1st year syllabus portal\n" + "Student name is " + nt);
+    }
 </script>
-
-
-                    <!-- AOS Script -->
-    <script>
-  AOS.init();
-   </script>
-
+<script>
+    AOS.init();
+</script>
 </body>
 </html>
-
-
